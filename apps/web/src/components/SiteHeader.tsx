@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 const links = [
   { href: "/analyze", label: "Analyze" },
   { href: "/history", label: "History" },
+  { href: "/dashboard", label: "Dashboard" },
 ];
 
 export function SiteHeader() {
