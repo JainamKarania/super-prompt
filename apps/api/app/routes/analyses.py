@@ -23,3 +23,9 @@ async def get_analysis(analysis_id: uuid.UUID, session: SessionDep, owner_id: Ow
     if record is None:
         raise HTTPException(status_code=404, detail="Analysis not found")
     return to_analysis(record)
+
+
+@router.delete("/analyses/{analysis_id}", status_code=204)
+async def delete_analysis(analysis_id: uuid.UUID, session: SessionDep, owner_id: OwnerDep) -> None:
+    if not await repository.remove(session, analysis_id, owner_id):
+        raise HTTPException(status_code=404, detail="Analysis not found")

@@ -37,5 +37,6 @@ export const Analysis = z.object({
   dimensions: z.array(Dimension),
   changes: z.array(z.string()),
   techniques: z.array(Technique).default([]),
+  task: z.string().default("writing"),
 });
 export type Analysis = z.infer<typeof Analysis>;

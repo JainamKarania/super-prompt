@@ -13,4 +13,5 @@ export const analysisFixture: Analysis = {
   })),
   changes: ["Added a role"],
   techniques: [],
+  task: "writing",
 };

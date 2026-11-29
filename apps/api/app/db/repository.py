@@ -2,7 +2,7 @@ import hashlib
 import uuid
 from typing import Any
 
-from sqlalchemy import select
+from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db.models import AnalysisRecord
@@ -63,3 +63,16 @@ async def list_recent(
         .limit(limit)
     )
     return list(result)
+
+
+async def remove(session: AsyncSession, analysis_id: uuid.UUID, owner_id: str) -> bool:
+    deleted = await session.scalar(
+        delete(AnalysisRecord)
+        .where(
+            AnalysisRecord.id == analysis_id,
+            AnalysisRecord.owner_id == owner_id,
+        )
+        .returning(AnalysisRecord.id)
+    )
+    await session.commit()
+    return deleted is not None
