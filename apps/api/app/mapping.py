@@ -12,4 +12,5 @@ def to_analysis(record: AnalysisRecord) -> Analysis:
         dimensions=[Dimension(**d) for d in record.dimensions],
         changes=record.changes,
         techniques=[Technique(**t) for t in record.techniques],
+        task=record.task,
     )

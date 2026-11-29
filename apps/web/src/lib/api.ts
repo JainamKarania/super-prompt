@@ -45,7 +45,7 @@ export async function analyzePrompt(req: AnalyzeRequest): Promise<Analysis> {
 }
 
 export async function listAnalyses(): Promise<Analysis[]> {
-  const res = await fetch(`${API_URL}/api/analyses`);
+  const res = await fetch(`${API_URL}/api/analyses` , { headers: ownerHeaders(),});
   if (!res.ok) {
     throw new Error(`List failed with status ${res.status}`);
   }

@@ -28,6 +28,7 @@ class Analysis(BaseModel):
 
     id: str
     created_at: str
+    task: str
     original: str
     improved: str
     overall: float = Field(ge=0, le=10)
