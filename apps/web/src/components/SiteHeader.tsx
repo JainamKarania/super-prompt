@@ -2,12 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { cn } from "@/lib/utils";
 
 const links = [
   { href: "/analyze", label: "Analyze" },
-  { href: "/history", label: "History" },
   { href: "/dashboard", label: "Dashboard" },
+  { href: "/history", label: "History" },
+  { href: "/about", label: "About" },
 ];
 
 export function SiteHeader() {
@@ -17,12 +19,12 @@ export function SiteHeader() {
     <header className="border-b">
       <nav
         aria-label="Main"
-        className="mx-auto flex max-w-4xl items-center gap-6 p-4 text-sm font-medium"
+        className="mx-auto flex max-w-4xl flex-wrap items-center gap-x-6 gap-y-2 p-4 text-sm font-medium"
       >
         <Link href="/" className="text-base font-bold">
           super-prompt
         </Link>
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
           {links.map(({ href, label }) => {
             const active = pathname === href || pathname.startsWith(`${href}/`);
             return (
@@ -39,6 +41,9 @@ export function SiteHeader() {
               </Link>
             );
           })}
+        </div>
+        <div className="ml-auto">
+          <ThemeToggle />
         </div>
       </nav>
     </header>
