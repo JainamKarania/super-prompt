@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
+import "./theme.css"
 import { Suspense } from "react";
 import { SiteFooter } from "@/components/SiteFooter";
 import { MotionProvider } from "@/components/motion";

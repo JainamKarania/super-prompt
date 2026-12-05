@@ -1,0 +1,80 @@
+/*
+ * super-prompt theme. Imported in layout.tsx AFTER globals.css, so these
+ * values override shadcn's default neutral tokens. Indigo/violet accent.
+ */
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.99 0.004 280);
+  --foreground: oklch(0.2 0.03 280);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0.03 280);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2 0.03 280);
+  --primary: oklch(0.51 0.23 277);
+  --primary-foreground: oklch(0.98 0.01 280);
+  --secondary: oklch(0.96 0.02 280);
+  --secondary-foreground: oklch(0.3 0.08 280);
+  --muted: oklch(0.96 0.012 280);
+  --muted-foreground: oklch(0.5 0.03 280);
+  --accent: oklch(0.95 0.035 280);
+  --accent-foreground: oklch(0.3 0.1 280);
+  --border: oklch(0.91 0.015 280);
+  --input: oklch(0.91 0.015 280);
+  --ring: oklch(0.6 0.2 277);
+}
+
+.dark {
+  --background: oklch(0.15 0.025 280);
+  --foreground: oklch(0.96 0.01 280);
+  --card: oklch(0.19 0.03 280);
+  --card-foreground: oklch(0.96 0.01 280);
+  --popover: oklch(0.19 0.03 280);
+  --popover-foreground: oklch(0.96 0.01 280);
+  --primary: oklch(0.68 0.19 277);
+  --primary-foreground: oklch(0.15 0.03 280);
+  --secondary: oklch(0.25 0.04 280);
+  --secondary-foreground: oklch(0.95 0.01 280);
+  --muted: oklch(0.23 0.03 280);
+  --muted-foreground: oklch(0.7 0.03 280);
+  --accent: oklch(0.28 0.06 280);
+  --accent-foreground: oklch(0.95 0.01 280);
+  --border: oklch(1 0 0 / 11%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.6 0.2 277);
+}
+
+/* Soft page glow behind everything. */
+body {
+  background-image:
+    radial-gradient(60rem 30rem at 50% -10%, oklch(0.6 0.2 277 / 0.13), transparent 70%),
+    radial-gradient(40rem 25rem at 100% 10%, oklch(0.7 0.17 320 / 0.08), transparent 70%);
+  background-repeat: no-repeat;
+}
+
+.text-gradient {
+  background-image: linear-gradient(
+    100deg,
+    oklch(0.5 0.24 277),
+    oklch(0.58 0.24 310) 60%,
+    oklch(0.62 0.22 340)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.dark .text-gradient {
+  background-image: linear-gradient(
+    100deg,
+    oklch(0.78 0.14 277),
+    oklch(0.78 0.16 310) 60%,
+    oklch(0.8 0.14 340)
+  );
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
