@@ -17,11 +17,11 @@ export function TechniquesUsed({ techniques }: { techniques: Technique[] }) {
       <h2 id="techniques-heading" className="text-lg font-semibold">
         Techniques used
       </h2>
-      <ul className="space-y-2">
+      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {techniques.map((t) => (
           <li
             key={t.title}
-            className="rounded-lg border p-3 text-sm"
+            className="space-y-2 rounded-2xl border bg-card p-4"
           >
             <p className="font-medium">{t.title}</p>
             {isWebUrl(t.source) ? (
@@ -29,7 +29,7 @@ export function TechniquesUsed({ techniques }: { techniques: Technique[] }) {
                 href={t.source}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-muted-foreground underline underline-offset-4"
+                className="text-sm text-primary underline underline-offset-4"
               >
                 Read the source
               </a>
