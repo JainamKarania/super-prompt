@@ -18,7 +18,7 @@ export function TrendChart({ points }: { points: TrendPoint[] }) {
     <div
       role="img"
       aria-label={`Average score per day. ${summary}`}
-      className="flex items-end gap-2"
+      className="flex items-end gap-2 rounded-xl bg-muted/30 p-3"
     >
       {points.map((p, index) => {
         const height = `${Math.max(p.average, 0) * 10}%`;
@@ -33,7 +33,7 @@ export function TrendChart({ points }: { points: TrendPoint[] }) {
             </span>
             <div className="flex h-32 w-full items-end">
               <motion.div
-                className="w-full rounded-t bg-primary"
+                className="w-full rounded-t-md bg-gradient-to-t from-indigo-500 to-fuchsia-500"
                 initial={{ height: reduceMotion ? height : "0%" }}
                 animate={{ height }}
                 transition={{ duration: 0.5, delay: index * 0.05 }}
