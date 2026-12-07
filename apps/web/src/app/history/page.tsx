@@ -20,7 +20,7 @@ import {
 import type { Analysis } from "@/lib/schema";
 
 const controlClass =
-  "h-9 rounded-md border bg-background px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring";
+  "h-10 rounded-xl border bg-card px-3 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring";
 
 export default function HistoryPage() {
   const [items, setItems] = useState<Analysis[] | null>(null);
@@ -67,13 +67,23 @@ export default function HistoryPage() {
   }
 
   return (
-    <main className="mx-auto max-w-4xl space-y-4 p-6">
-      <h1 className="text-3xl font-bold">History</h1>
+    <main className="mx-auto max-w-4xl space-y-6 px-4 py-10">
+      <header className="space-y-2">
+        <h1 className="text-3xl font-bold tracking-tight md:text-4xl">History</h1>
+        <p className="text-muted-foreground">
+          Every prompt you have analyzed in this browser.
+        </p>
+      </header>
 
-      {items === null && !failed && <Skeleton className="h-24 w-full" />}
+      {items === null && !failed && (
+        <Skeleton className="h-24 w-full rounded-2xl" />
+      )}
 
       {failed && (
-        <p role="alert" className="text-destructive">
+        <p
+          role="alert"
+          className="rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive"
+        >
           Could not load your history. Is the API running?
         </p>
       )}
@@ -149,7 +159,7 @@ export default function HistoryPage() {
             const deleting = deletingId === a.id;
             return (
               <Reveal key={a.id} delay={Math.min(index * 0.05, 0.4)}>
-                <Card className="transition-colors hover:bg-muted/50">
+                <Card className="rounded-2xl transition duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md hover:shadow-primary/10">
                   <CardContent className="flex items-start justify-between gap-4 pt-6">
                     <Link href={`/history/${a.id}`} className="min-w-0 flex-1">
                       <p className="line-clamp-2 text-sm">{a.original}</p>
@@ -159,7 +169,17 @@ export default function HistoryPage() {
                       </p>
                     </Link>
                     <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
-                      <Badge>{a.overall.toFixed(1)} / 10</Badge>
+                      <Badge
+                        className={
+                          a.overall >= 8
+                            ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400"
+                            : a.overall >= 5
+                              ? "bg-amber-500/15 text-amber-700 dark:text-amber-400"
+                              : "bg-rose-500/15 text-rose-700 dark:text-rose-400"
+                        }
+                      >
+                        {a.overall.toFixed(1)} / 10
+                      </Badge>
                       {confirming ? (
                         <>
                           <Button

@@ -29,7 +29,7 @@ describe("SiteHeader", () => {
   it("links the brand to the home page and offers the theme switch", () => {
     render(<SiteHeader />);
 
-    expect(screen.getByRole("link", { name: "super-prompt" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /super-prompt/i })).toHaveAttribute(
       "href",
       "/",
     );

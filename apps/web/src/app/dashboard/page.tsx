@@ -37,29 +37,39 @@ export default function DashboardPage() {
   const topTask = stats?.tasks[0];
 
   return (
-    <main className="mx-auto max-w-4xl space-y-6 p-6">
-      <h1 className="text-3xl font-bold">Dashboard</h1>
+    <main className="mx-auto max-w-5xl space-y-8 px-4 py-10">
+      <header className="space-y-2">
+        <h1 className="text-3xl font-bold tracking-tight md:text-4xl">
+          Dashboard
+        </h1>
+        <p className="text-muted-foreground">
+          How your prompts are improving over time.
+        </p>
+      </header>
 
       {stats === null && !failed && (
         <div className="space-y-3">
-          <Skeleton className="h-24 w-full" />
-          <Skeleton className="h-48 w-full" />
+          <Skeleton className="h-24 w-full rounded-2xl" />
+          <Skeleton className="h-48 w-full rounded-2xl" />
         </div>
       )}
 
       {failed && (
-        <p role="alert" className="text-destructive">
+        <p
+          role="alert"
+          className="rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive"
+        >
           Could not load your dashboard. Is the API running?
         </p>
       )}
 
       {stats && stats.total === 0 && (
-        <div className="space-y-3">
+        <div className="space-y-4 rounded-2xl border border-dashed p-10 text-center">
           <p className="text-muted-foreground">
             Nothing to show yet. Your numbers appear here after your first
             analysis.
           </p>
-          <Link href="/analyze" className={buttonVariants()}>
+          <Link href="/analyze" className={buttonVariants({ size: "lg" })}>
             Analyze a prompt
           </Link>
         </div>
@@ -89,7 +99,7 @@ export default function DashboardPage() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <Card>
+            <Card className="rounded-2xl">
               <CardHeader>
                 <CardTitle>Score over time</CardTitle>
               </CardHeader>
@@ -100,7 +110,7 @@ export default function DashboardPage() {
           </Reveal>
 
           <Reveal delay={0.2}>
-            <Card>
+            <Card className="rounded-2xl">
               <CardHeader>
                 <CardTitle>Your prompting skills</CardTitle>
               </CardHeader>
@@ -121,7 +131,10 @@ export default function DashboardPage() {
                       <span>{d.name}</span>
                       <span>{d.average.toFixed(1)}/10</span>
                     </div>
-                    <Progress value={d.average * 10} className="mt-1" />
+                    <Progress
+                      value={d.average * 10}
+                      className={`mt-1.5 h-2 ${d.average >= 8 ? "*:bg-emerald-500" : d.average >= 5 ? "*:bg-amber-500" : "*:bg-rose-500"}`}
+                    />
                   </div>
                 ))}
               </CardContent>
@@ -130,7 +143,7 @@ export default function DashboardPage() {
 
           {stats.techniques.length > 0 && (
             <Reveal delay={0.3}>
-              <Card>
+              <Card className="rounded-2xl">
                 <CardHeader>
                   <CardTitle>Techniques suggested most often</CardTitle>
                 </CardHeader>
