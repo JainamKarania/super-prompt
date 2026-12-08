@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { SiteHeader } from "@/components/SiteHeader";
+// import { SiteHeader } from "@/components/SiteHeader";
 import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 import "./theme.css"
 import { Suspense } from "react";
-import { SiteFooter } from "@/components/SiteFooter";
+// import { SiteFooter } from "@/components/SiteFooter";p
 import { MotionProvider } from "@/components/motion";
+import { SiteShell } from "@/components/SiteShell";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -45,10 +46,9 @@ export default function RootLayout({
           fallback={<div className="mx-auto max-w-4xl p-6">Loading...</div>}
         >
           <MotionProvider>
-            <SiteHeader />
-            <div className="flex-1">{children}</div>
+            <SiteShell>{children}
             <Toaster />
-            <SiteFooter />
+            </SiteShell>
           </MotionProvider>
         </Suspense>
       </body>
