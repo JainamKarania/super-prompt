@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { SVGProps } from "react";
 
 function Icon({ children, ...props }: SVGProps<SVGSVGElement>) {
@@ -57,13 +58,22 @@ export const CloseIcon = () => (
   </Icon>
 );
 
+/**
+ * The super-prompt logo mark. The file lives at public/logo.svg. It is
+ * decorative (alt is empty) because the site name is always written next to it
+ * as real text, which is what screen readers and search engines read.
+ * Height scales with the screen and the width follows the file's proportions.
+ */
 export function BrandMark() {
   return (
-    <span
-      aria-hidden
-      className="flex size-7 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 to-fuchsia-500 text-sm text-white shadow-sm"
-    >
-      ✦
-    </span>
+    <Image
+      src="/logo.svg"
+      alt=""
+      width={32}
+      height={32}
+      priority
+      unoptimized
+      className="h-7 w-auto sm:h-8"
+    />
   );
 }
