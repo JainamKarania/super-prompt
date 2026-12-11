@@ -1,13 +1,15 @@
-import type { Metadata } from "next";
+// import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 // import { SiteHeader } from "@/components/SiteHeader";
 import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 import "./theme.css"
 import { Suspense } from "react";
-// import { SiteFooter } from "@/components/SiteFooter";p
+// import { SiteFooter } from "@/components/SiteFooter";ps
 import { MotionProvider } from "@/components/motion";
 import { SiteShell } from "@/components/SiteShell";
+import { siteMetadata, siteViewport } from "@/lib/site";
+
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -19,11 +21,11 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: "super-prompt",
-  description:
-    "Score your AI prompts, get a better rewrite, and learn the techniques behind it.",
-};
+// export const metadata: Metadata = {
+//   title: "super-prompt",
+//   description:
+//     "Score your AI prompts, get a better rewrite, and learn the techniques behind it.",
+// };
 
 export default function RootLayout({
   children,
@@ -55,3 +57,5 @@ export default function RootLayout({
     </html>
   );
 }
+export const metadata = siteMetadata;
+export const viewport = siteViewport;
