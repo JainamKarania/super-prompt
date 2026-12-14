@@ -3,13 +3,13 @@ import { Geist, Geist_Mono } from "next/font/google";
 // import { SiteHeader } from "@/components/SiteHeader";
 import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
-import "./theme.css"
+import "./theme.css";
 import { Suspense } from "react";
 // import { SiteFooter } from "@/components/SiteFooter";ps
 import { MotionProvider } from "@/components/motion";
 import { SiteShell } from "@/components/SiteShell";
 import { siteMetadata, siteViewport } from "@/lib/site";
-
+import { themeInitScript } from "@/lib/theme";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -35,11 +35,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}`,
-          }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} flex min-h-screen flex-col antialiased`}
@@ -48,8 +44,9 @@ export default function RootLayout({
           fallback={<div className="mx-auto max-w-4xl p-6">Loading...</div>}
         >
           <MotionProvider>
-            <SiteShell>{children}
-            <Toaster />
+            <SiteShell>
+              {children}
+              <Toaster />
             </SiteShell>
           </MotionProvider>
         </Suspense>

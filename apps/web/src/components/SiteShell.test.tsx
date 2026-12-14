@@ -36,6 +36,11 @@ describe("SiteShell", () => {
     expect(screen.getByRole("contentinfo")).toBeInTheDocument();
     expect(screen.queryByRole("navigation", { name: "App" })).not.toBeInTheDocument();
     expect(screen.getByText("content")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Skip to content" })).toHaveAttribute(
+      "href",
+      "#main-content",
+    );
+    expect(screen.getByText("content").closest("#main-content")).not.toBeNull();
   });
 
   it("shows the sidebar and no footer on app pages", () => {
