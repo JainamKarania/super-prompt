@@ -1,37 +1,77 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { beforeEach, describe, expect, it } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ThemeToggle } from "./ThemeToggle";
 
 describe("ThemeToggle", () => {
   beforeEach(() => {
-    document.documentElement.classList.remove("dark");
     window.localStorage.clear();
+    document.documentElement.classList.remove("dark");
+    vi.stubGlobal(
+      "matchMedia",
+      vi.fn().mockReturnValue({
+        matches: false,
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+      }),
+    );
   });
 
-  it("switches to dark mode and remembers the choice", async () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("offers light, system and dark, with system selected by default", () => {
     render(<ThemeToggle />);
 
-    fireEvent.click(screen.getByRole("button", { name: /switch to dark mode/i }));
+    expect(screen.getByRole("radiogroup", { name: "Theme" })).toBeInTheDocument();
+    expect(screen.getByRole("radio", { name: "System theme" })).toBeChecked();
+    expect(screen.getByRole("radio", { name: "Light theme" })).not.toBeChecked();
+    expect(screen.getByRole("radio", { name: "Dark theme" })).not.toBeChecked();
+  });
+
+  it("switches to dark and remembers it", () => {
+    render(<ThemeToggle />);
+
+    fireEvent.click(screen.getByRole("radio", { name: "Dark theme" }));
 
     expect(document.documentElement.classList.contains("dark")).toBe(true);
     expect(window.localStorage.getItem("theme")).toBe("dark");
-    expect(
-      await screen.findByRole("button", { name: /switch to light mode/i }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("radio", { name: "Dark theme" })).toBeChecked();
   });
 
-  it("switches back to light mode", async () => {
-    document.documentElement.classList.add("dark");
+  it("goes back to following the device", () => {
+    window.localStorage.setItem("theme", "dark");
     render(<ThemeToggle />);
 
-    await waitFor(() =>
-      expect(
-        screen.getByRole("button", { name: /switch to light mode/i }),
-      ).toBeInTheDocument(),
-    );
-    fireEvent.click(screen.getByRole("button", { name: /switch to light mode/i }));
+    fireEvent.click(screen.getByRole("radio", { name: "System theme" }));
 
+    expect(window.localStorage.getItem("theme")).toBeNull();
     expect(document.documentElement.classList.contains("dark")).toBe(false);
-    expect(window.localStorage.getItem("theme")).toBe("light");
+  });
+
+  it("moves with the arrow keys", () => {
+    render(<ThemeToggle />);
+    const group = screen.getByRole("radiogroup", { name: "Theme" });
+
+    fireEvent.keyDown(group, { key: "ArrowRight" });
+
+    expect(screen.getByRole("radio", { name: "Dark theme" })).toBeChecked();
+    fireEvent.keyDown(group, { key: "ArrowLeft" });
+    expect(screen.getByRole("radio", { name: "System theme" })).toBeChecked();
+  });
+
+  it("keeps two toggles on one page in sync", () => {
+    render(
+      <>
+        <ThemeToggle />
+        <ThemeToggle />
+      </>,
+    );
+
+    fireEvent.click(screen.getAllByRole("radio", { name: "Light theme" })[0]);
+
+    for (const radio of screen.getAllByRole("radio", { name: "Light theme" })) {
+      expect(radio).toBeChecked();
+    }
   });
 });

@@ -58,22 +58,43 @@ export const CloseIcon = () => (
   </Icon>
 );
 
+export const SunIcon = (props: SVGProps<SVGSVGElement>) => (
+  <Icon {...props}>
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+  </Icon>
+);
+export const MoonIcon = (props: SVGProps<SVGSVGElement>) => (
+  <Icon {...props}>
+    <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+  </Icon>
+);
+export const MonitorIcon = (props: SVGProps<SVGSVGElement>) => (
+  <Icon {...props}>
+    <rect x="3" y="4" width="18" height="12" rx="2" />
+    <path d="M8 20h8M12 16v4" />
+  </Icon>
+);
+export const ArrowRightIcon = (props: SVGProps<SVGSVGElement>) => (
+  <Icon {...props}>
+    <path d="M5 12h14M13 6l6 6-6 6" />
+  </Icon>
+);
+
 /**
- * The super-prompt logo mark. The file lives at public/logo.svg. It is
- * decorative (alt is empty) because the site name is always written next to it
- * as real text, which is what screen readers and search engines read.
- * Height scales with the screen and the width follows the file's proportions.
+ * The super-prompt logo (public/logo.svg). The height scales with the screen
+ * and the width follows the file's own proportions.
  */
 export function BrandMark() {
   return (
     <Image
       src="/logo.svg"
-      alt=""
-      width={32}
-      height={32}
+      alt="super-prompt logo"
+      width={36}
+      height={36}
       priority
       unoptimized
-      className="h-7 w-auto sm:h-8"
+      className="h-8 w-auto sm:h-9"
     />
   );
 }
