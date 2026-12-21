@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   AnimatePresence,
-  motion,
+  m,
   useMotionValueEvent,
   useScroll,
 } from "motion/react";
@@ -112,7 +112,7 @@ export function Navbar() {
                   )}
                 >
                   {active && (
-                    <motion.span
+                    <m.span
                       layoutId="nav-active"
                       className="absolute inset-0 -z-10 rounded-full bg-accent"
                       transition={{ type: "spring", stiffness: 400, damping: 34 }}
@@ -153,7 +153,7 @@ export function Navbar() {
       <AnimatePresence>
         {open && (
           <>
-            <motion.div
+            <m.div
               key="backdrop"
               aria-hidden
               onClick={() => setOpenFor(null)}
@@ -162,7 +162,7 @@ export function Navbar() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
             />
-            <motion.ul
+            <m.ul
               key="menu"
               id="mobile-menu"
               initial={{ opacity: 0, y: -8 }}
@@ -200,7 +200,7 @@ export function Navbar() {
                   Open app
                 </Link>
               </li>
-            </motion.ul>
+            </m.ul>
           </>
         )}
       </AnimatePresence>

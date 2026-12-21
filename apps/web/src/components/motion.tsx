@@ -1,11 +1,18 @@
 "use client";
 
-import { MotionConfig, motion } from "motion/react";
+import { LazyMotion, MotionConfig, m } from "motion/react";
 import type { ReactNode } from "react";
+
+const loadFeatures = () =>
+  import("@/components/motion-features").then((module) => module.default);
 
 /** Wrap the app once. Users who prefer reduced motion get fades instead of movement. */
 export function MotionProvider({ children }: { children: ReactNode }) {
-  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
+  return (
+    <LazyMotion features={loadFeatures} strict>
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
+    </LazyMotion>
+  );
 }
 
 type RevealProps = {
@@ -30,7 +37,7 @@ export function Reveal({
 
   if (inView) {
     return (
-      <motion.div
+      <m.div
         className={className}
         initial={hidden}
         whileInView={shown}
@@ -38,18 +45,18 @@ export function Reveal({
         transition={transition}
       >
         {children}
-      </motion.div>
+      </m.div>
     );
   }
 
   return (
-    <motion.div
+    <m.div
       className={className}
       initial={hidden}
       animate={shown}
       transition={transition}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }

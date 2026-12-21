@@ -62,11 +62,14 @@ export function subscribeTheme(onChange: () => void): () => void {
     }
   };
 
-  media?.addEventListener("change", onDeviceChange);
+  // Safari before 14 only has the older addListener/removeListener pair.
+  if (media?.addEventListener) media.addEventListener("change", onDeviceChange);
+  else media?.addListener?.(onDeviceChange);
   window.addEventListener("storage", onStorage);
   return () => {
     listeners.delete(onChange);
-    media?.removeEventListener("change", onDeviceChange);
+    if (media?.removeEventListener) media.removeEventListener("change", onDeviceChange);
+    else media?.removeListener?.(onDeviceChange);
     window.removeEventListener("storage", onStorage);
   };
 }

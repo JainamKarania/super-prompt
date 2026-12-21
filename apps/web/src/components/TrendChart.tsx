@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { m, useReducedMotion } from "motion/react";
 
 export type TrendPoint = { date: string; average: number; count: number };
 
@@ -18,7 +18,7 @@ export function TrendChart({ points }: { points: TrendPoint[] }) {
     <div
       role="img"
       aria-label={`Average score per day. ${summary}`}
-      className="flex items-end gap-2 rounded-xl bg-muted/30 p-3"
+      className="flex items-end gap-2"
     >
       {points.map((p, index) => {
         const height = `${Math.max(p.average, 0) * 10}%`;
@@ -32,8 +32,8 @@ export function TrendChart({ points }: { points: TrendPoint[] }) {
               {p.average.toFixed(1)}
             </span>
             <div className="flex h-32 w-full items-end">
-              <motion.div
-                className="w-full rounded-t-md bg-gradient-to-t from-indigo-500 to-fuchsia-500"
+              <m.div
+                className="w-full rounded-t bg-primary"
                 initial={{ height: reduceMotion ? height : "0%" }}
                 animate={{ height }}
                 transition={{ duration: 0.5, delay: index * 0.05 }}
