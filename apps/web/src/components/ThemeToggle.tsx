@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useRef, useSyncExternalStore, type KeyboardEvent } from "react";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { MonitorIcon, MoonIcon, SunIcon } from "@/components/icons";
 import { readTheme, setTheme, subscribeTheme, type Theme } from "@/lib/theme";
 import { cn } from "@/lib/utils";
@@ -61,7 +61,7 @@ export function ThemeToggle({ className }: { className?: string }) {
             )}
           >
             {selected && (
-              <motion.span
+              <m.span
                 layoutId={pillId}
                 className="absolute inset-0 rounded-full bg-primary shadow-sm"
                 transition={{ type: "spring", stiffness: 420, damping: 32 }}

@@ -65,3 +65,21 @@ describe("theme", () => {
     expect(() => new Function(themeInitScript)).not.toThrow();
   });
 });
+
+describe("old browsers", () => {
+  it("still follows the device theme when matchMedia only has addListener", async () => {
+    const addListener = vi.fn();
+    const removeListener = vi.fn();
+    vi.stubGlobal(
+      "matchMedia",
+      vi.fn().mockReturnValue({ matches: false, addListener, removeListener }),
+    );
+    const { subscribeTheme } = await import("./theme");
+
+    const stop = subscribeTheme(() => {});
+    expect(addListener).toHaveBeenCalledTimes(1);
+    stop();
+    expect(removeListener).toHaveBeenCalledTimes(1);
+    vi.unstubAllGlobals();
+  });
+});

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import {
   AboutIcon,
   AnalyzeIcon,
@@ -117,7 +117,7 @@ export function AppSidebar() {
         </div>
         <AnimatePresence>
           {open && (
-            <motion.nav
+            <m.nav
               id="app-menu"
               aria-label="App menu"
               initial={{ opacity: 0, height: 0 }}
@@ -129,7 +129,7 @@ export function AppSidebar() {
               <div className="space-y-3 px-4 py-3">
                 <NavLinks pathname={pathname} />
               </div>
-            </motion.nav>
+            </m.nav>
           )}
         </AnimatePresence>
       </header>

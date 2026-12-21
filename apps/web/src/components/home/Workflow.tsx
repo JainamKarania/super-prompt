@@ -1,3 +1,6 @@
+"use client";
+
+import { m } from "motion/react";
 import { Reveal } from "@/components/motion";
 
 const steps = [
@@ -19,6 +22,7 @@ export function Workflow() {
   return (
     <section
       id="how-it-works"
+      aria-labelledby="workflow-heading"
       className="mx-auto max-w-6xl scroll-mt-20 space-y-10 px-4 py-16"
     >
       <Reveal inView>
@@ -26,16 +30,25 @@ export function Workflow() {
           <p className="text-sm font-semibold uppercase tracking-wider text-primary">
             Workflow
           </p>
-          <h2 className="text-3xl font-bold tracking-tight">How it works</h2>
+          <h2
+            id="workflow-heading"
+            className="text-2xl font-bold tracking-tight sm:text-3xl"
+          >
+            How it works
+          </h2>
           <p className="text-muted-foreground">
             Three steps from a vague prompt to one that works.
           </p>
         </div>
       </Reveal>
       <ol className="relative grid gap-4 md:grid-cols-3">
-        <div
+        <m.div
           aria-hidden
-          className="absolute inset-x-[16%] top-11 hidden h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent md:block"
+          className="absolute inset-x-[16%] top-11 hidden h-px origin-left bg-gradient-to-r from-transparent via-primary/50 to-transparent md:block"
+          initial={{ scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1, ease: "easeOut" }}
         />
         {steps.map((step, index) => (
           <li key={step.title} className="relative">
